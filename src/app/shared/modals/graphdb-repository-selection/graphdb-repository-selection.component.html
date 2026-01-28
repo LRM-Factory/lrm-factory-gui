@@ -1,0 +1,65 @@
+<div class="modal-header">
+  <h4 class="modal-title">Select GraphDB Repository</h4>
+  <button type="button" class="btn-close" aria-label="Close" (click)="dismiss()"></button>
+</div>
+<div class="modal-body">
+  @if (loading) {
+    <div class="d-flex justify-content-center">
+      <div class="spinner-border" role="status">
+        <span class="visually-hidden">Loading...</span>
+      </div>
+    </div>
+  } @else if (error) {
+    <div class="alert alert-danger">
+      {{ error }}
+      <button type="button" class="btn btn-link" (click)="loadRepositories()">Retry</button>
+    </div>
+  } @else if (repositories.length === 0) {
+    <div class="alert alert-warning">No GraphDB repositories available.</div>
+  } @else {
+    <div class="form-group mb-3">
+      <label for="repositorySelect" class="form-label">Repository</label>
+      <select id="repositorySelect" class="form-select" [(ngModel)]="selectedRepositoryId" required>
+        <option value="" disabled>Select a repository</option>
+        @for (repo of repositories; track repo.id) {
+          <option [value]="repo.id" [disabled]="!repo.writable">
+            {{ repo.id }} {{ repo.title ? ' (' + repo.title + ')' : '' }}
+            @if (!repo.writable) {
+              (Read-only)
+            }
+          </option>
+        }
+      </select>
+      <small class="form-text text-muted">
+        Select a writable repository where the data will be imported.
+      </small>
+    </div>
+
+    <div class="form-check mb-3">
+      <input
+        type="checkbox"
+        class="form-check-input"
+        id="clearRepositoryCheck"
+        [(ngModel)]="clearRepository"
+      />
+      <label class="form-check-label" for="clearRepositoryCheck">
+        Clear repository before import
+      </label>
+      <small class="form-text text-muted d-block">
+        If checked, all existing data in the selected repository will be removed before importing
+        new data.
+      </small>
+    </div>
+  }
+</div>
+<div class="modal-footer">
+  <button type="button" class="btn btn-secondary" (click)="dismiss()">Cancel</button>
+  <button
+    type="button"
+    class="btn btn-primary"
+    (click)="confirm()"
+    [disabled]="isConfirmDisabled()"
+  >
+    Import
+  </button>
+</div>

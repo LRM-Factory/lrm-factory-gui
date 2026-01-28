@@ -1,0 +1,48 @@
+<lrm-navbar [breadcrumbLabel]="project?.name"></lrm-navbar>
+
+<div class="container p-5 d-flex flex-column">
+  <div class="row">
+    <div class="d-flex justify-content-between">
+      <h3>Syrtis Import Report</h3>
+      <div>
+        <button class="btn btn-sm btn-primary" (click)="initReport()">
+          <fa-icon [icon]="refreshIcon" [title]="'Refresh'"></fa-icon>
+        </button>
+      </div>
+    </div>
+    <div class="pt-3">
+      @if (syrtisReport) {
+        <table class="table table-striped" aria-label="Syrtis import report">
+          <thead>
+            <tr>
+              <th>Field</th>
+              <th>Value</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Status</td>
+              <td>{{ syrtisReport.status }}</td>
+            </tr>
+            <tr>
+              <td>Message</td>
+              <td>{{ syrtisReport.message }}</td>
+            </tr>
+            <tr>
+              <td>Number of Workers</td>
+              <td>{{ syrtisReport.nbWorker }}</td>
+            </tr>
+            <tr>
+              <td>Number of Concepts</td>
+              <td>{{ syrtisReport.nbConcept }}</td>
+            </tr>
+          </tbody>
+        </table>
+      } @else if (refreshing) {
+        <div class="p-3">Refreshing...</div>
+      } @else {
+        <div class="p-3">No report yet</div>
+      }
+    </div>
+  </div>
+</div>

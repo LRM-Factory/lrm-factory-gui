@@ -1,0 +1,30 @@
+@import '../../../../../style/mixins';
+
+:host {
+  @include lrm-table();
+  overflow-y: auto;
+
+  @media (max-width: 1200px) {
+    #lrmUnmappedVariableTable tr {
+      font-size: 12px;
+    }
+  }
+}
+.dropdown-menu.show {
+  @include lrm-table();
+  thead {
+    position: sticky;
+    top: -9px;
+  }
+  max-height: 60vh;
+  overflow: auto;
+  width: 65rem;
+  table {
+    width: 100%;
+  }
+}
+@media (max-width: 1200px) {
+  .dropdown-menu.show {
+    width: 30rem;
+  }
+}

@@ -1,0 +1,92 @@
+<lrm-navbar [breadcrumbLabel]="project.name"></lrm-navbar>
+
+<div class="container pt-5 d-flex flex-column flex-grow-1">
+  <div class="row">
+    <div>
+      <div class="project-header d-flex justify-content-between">
+        <h3 class="title">{{ project.name }}</h3>
+        <div class="actions">
+          <button id="reportProjectButton" class="btn btn-info btn-sm" (click)="generateReport()">
+            Get Report
+          </button>
+          <button id="editProjectButton" class="btn btn-sm btn-primary" (click)="editProject()">
+            Edit
+          </button>
+          <button
+            id="deleteProjectButton"
+            class="btn btn-danger btn-sm"
+            (click)="confirmAndDeleteProject()"
+          >
+            Delete
+          </button>
+        </div>
+      </div>
+      <div class="project-status">
+        <span *ngIf="project.audit?.createdDate"
+          >Project created on {{ project.audit?.createdDate | date: 'short' }}</span
+        >
+        <span> - </span>
+        <span *ngIf="project.audit?.lastModifiedDate"
+          >Last modified on {{ project.audit?.lastModifiedDate | date: 'short' }}</span
+        >
+      </div>
+      <div class="project-status">
+        Identifier: {{ project.identifier }}
+        <button
+          id="copy-identifier-button"
+          class="px-2 btn btn-sm btn-light"
+          (click)="copyToClipboard()"
+          title="Copy the identifier"
+        >
+          <fa-icon [icon]="faCopy"></fa-icon>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="row">
+    <lrm-stepper [source]="project.identifier"></lrm-stepper>
+  </div>
+  <!-- Jobs Sections -->
+  <div class="row py-5">
+    <h4 class="px-0 pb-2">History</h4>
+    <table id="table_jobs" class="table table-striped w-100" aria-label="List of jobs">
+      <colgroup>
+        <!-- fixed Column for the name -->
+        <col style="min-width: 200px" />
+        <!-- Adjustable columns -->
+        <col />
+        <col />
+        <col />
+        <!-- Larger widths for the reason and message -->
+        <col style="min-width: 15%" />
+        <col style="min-width: 30%" />
+      </colgroup>
+      <thead>
+        <tr>
+          <th scope="col" class="">Name</th>
+          <th scope="col">Status</th>
+          <th scope="col">Started at</th>
+          <th scope="col">Ended at</th>
+          <th scope="col">Reason</th>
+          <th scope="col">Message</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (job of jobs; track job.identifier) {
+          <tr>
+            <td style="width: 250px">{{ job?.type }}</td>
+            <td>{{ job?.status }}</td>
+            <td>{{ job?.startedDate | date: 'short' }}</td>
+            <td>{{ job?.endedDate | date: 'short' }}</td>
+            <td class="text-overflow-ellipsis" [title]="job?.reason">{{ job?.reason }}</td>
+            <td class="text-overflow-ellipsis" [title]="job?.message">{{ job?.message }}</td>
+          </tr>
+        } @empty {
+          <tr>
+            <td class="table-empty" colspan="6">No jobs yet</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

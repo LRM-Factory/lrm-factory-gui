@@ -1,0 +1,67 @@
+$bg-color-2: rgba(0, 0, 0, 0.05);
+$bg-color-3: rgba(0, 0, 0, 0.1);
+
+$bg-color-light-1: rgba(240, 240, 240, 0.8);
+$bg-color-light-2: rgba(68, 78, 73, 0.1);
+$bg-color-light-3: rgba(220, 220, 220, 0.9);
+
+$border-color-1: #dcdcde;
+
+$bg-color-active-1: rgb(144, 170, 203);
+$bg-color-active-2: rgba(211, 240, 240, 0.7);
+$bg-color-active-3: rgba(211, 240, 240, 0.3);
+$bg-color-active-4: #999999;
+$bg-color-active-5: #e6e6e6;
+$bg-color-active-6: rgba(210, 210, 210, 0.9);
+
+$color-active-1: #0d6efdff;
+$color-valid-1: #66be57;
+$color-active-2: #333;
+
+$border-color-info-1: #4e5054;
+$border-color-active-1: #255b9b;
+$border-color-valid-1: #3e7c46;
+$border-color-danger-1: #e78267;
+
+$color-warning-1: #ff9966;
+$color-warning-2: #e77649;
+
+$color-danger-1: #bb2d3b;
+$color-danger-2: #ac1616;
+$color-secondary: #efeff3;
+
+/* Hover */
+$color-active-hover-1: rgba(68, 78, 73, 0.2);
+
+$color-danger-hover-1: #e54141;
+
+/* Tables */
+$table-header-bg: #999999;
+$table-hover-bg: #ddd;
+
+/* Forms */
+$form-items-border-radius: 3px;
+$form-items-focus-shadow: 0 0 0 0.05rem rgba(13, 110, 253, 0.25);
+
+$tag-bg-color: #bbb;
+
+/*
+Left menu - NavMenu
+ */
+$left-menu-root-font-size: 20px;
+$left-menu-root-background: $bg-color-light-1;
+$left-menu-root-background-on-hover: $bg-color-light-1;
+
+$left-menu-item-font-size: 11px;
+$left-menu-item-background-on-hover: $bg-color-light-1;
+$left-menu-item-background-selected: $bg-color-active-3;
+$left-menu-item-color-selected: #333;
+
+/* Bootstrap overrides */
+/*
+$primary: #2f458a;
+
+$theme-colors: (
+  'primary': $primary,
+);
+*/

@@ -1,0 +1,36 @@
+@import '../../style/variables.scss';
+
+:host {
+  min-width: 280px;
+  display: flex;
+  border-right: 1px solid;
+
+  aside {
+    flex-grow: 1;
+    padding-top: 0;
+  }
+
+  .link {
+    margin-bottom: auto;
+    width: 100%;
+
+    > div {
+      padding: 1rem 2rem;
+      &:first-child {
+        padding: 1rem;
+        background: $bg-color-3;
+      }
+    }
+  }
+
+  /*
+    NavMenu custom root
+   */
+  ::ng-deep lrm-nav-menu .menu-item.navbar-root {
+    background-color: $left-menu-root-background;
+    line-height: 48px;
+    font-size: $left-menu-root-font-size;
+    border-top: 1px solid $border-color-1;
+    border-bottom: 1px solid $border-color-1;
+  }
+}

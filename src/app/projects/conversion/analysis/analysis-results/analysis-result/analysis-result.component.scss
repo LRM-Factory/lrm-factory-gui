@@ -1,0 +1,24 @@
+@import '../../../../../../style/variables';
+@import '../../../../../../style/mixins';
+
+:host {
+  padding-bottom: 1rem;
+  overflow-y: auto;
+
+  @include lrm-table();
+
+  thead {
+    position: sticky;
+    top: 0;
+  }
+
+  tbody tr.line-separator {
+    height: 55px;
+    font-size: 1.5rem;
+    td,
+    &:hover td {
+      background-color: $border-color-info-1;
+      color: $color-secondary;
+    }
+  }
+}

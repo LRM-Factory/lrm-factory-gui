@@ -1,0 +1,23 @@
+<h4 class="py-2 text-center mb-0">Report</h4>
+<table class="table table-striped" aria-label="List of storage object">
+  <thead>
+    <tr>
+      <th scope="col">Title</th>
+      <th scope="col">Type</th>
+      <th scope="col">Value</th>
+      <th scope="col">Description</th>
+      <th scope="col">BatchNumber</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (report of stats; track report) {
+      <tr [ngClass]="'row-' + report.type">
+        <td>{{ report.title }}</td>
+        <td>{{ report.type }}</td>
+        <td>{{ report.value }}</td>
+        <td>{{ report.description }}</td>
+        <td>{{ report.batchNumber }}</td>
+      </tr>
+    }
+  </tbody>
+</table>

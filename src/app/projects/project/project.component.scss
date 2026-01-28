@@ -1,0 +1,31 @@
+@import '../../../style/variables';
+@import '../../../style/mixins';
+
+:host {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  overflow: auto;
+  .actions {
+    .btn {
+      margin-left: 0.5rem;
+    }
+  }
+  .project-status {
+    padding-top: 0.25rem;
+    font-size: 13px;
+  }
+
+  @include lrm-table();
+  table {
+    max-width: 100% !important;
+    table-layout: fixed;
+  }
+  td,
+  th {
+    white-space: nowrap;
+  }
+  td {
+    max-width: 30%;
+  }
+}

@@ -1,0 +1,53 @@
+<lrm-navbar [breadcrumbLabel]="project?.name"></lrm-navbar>
+<div class="container p-5">
+  <!-- Sources Objects
+ !IN PROGRESS! only single download handled for now
+  -->
+  <lrm-configuration-files
+    [title]="'Sources'"
+    [storageObjects]="sourceStorageObjects"
+    [selectedObjects]="selectedSourceStorageObjects"
+    (selectedObjectsChange)="selectSourceStorageObjects($event)"
+    (downloadObject)="download($event, STORAGE_OBJECT_SOURCE_TYPE)"
+  ></lrm-configuration-files>
+  <!-- Rules Objects -->
+  <lrm-configuration-files
+    [title]="'Rules'"
+    [multiple]="false"
+    [storageObjects]="rulesStorageObjects"
+    [selectedObjects]="selectedRulesStorageObjects"
+    (selectedObjectsChange)="selectRulesStorageObjects($event)"
+    (downloadObject)="download($event, STORAGE_OBJECT_RULES_TYPE)"
+  ></lrm-configuration-files>
+  <!-- Incoming Grid Objects -->
+  <lrm-configuration-files
+    [title]="'Incoming Grid'"
+    [multiple]="false"
+    [storageObjects]="incomingStorageObjects"
+    [selectedObjects]="selectedIncomingStorageObjects"
+    (selectedObjectsChange)="selectIncomingStorageObjects($event)"
+    (downloadObject)="download($event, STORAGE_OBJECT_INCOMING_TYPE)"
+  ></lrm-configuration-files>
+  <!-- Outcoming Grid Objects -->
+  <lrm-configuration-files
+    [title]="'Outcoming Grid'"
+    [multiple]="false"
+    [storageObjects]="outcomingStorageObjects"
+    [selectedObjects]="selectedOutcomingStorageObjects"
+    (selectedObjectsChange)="selectOutcomingStorageObjects($event)"
+    (downloadObject)="download($event, STORAGE_OBJECT_OUTCOMING_TYPE)"
+  ></lrm-configuration-files>
+  <!-- Button to start the analysis -->
+  <div class="row">
+    <div class="mt-3 d-flex justify-content-end">
+      <lrm-status-checker
+        [requestedStatus]="requestedStatus"
+        [identifier]="project?.identifier"
+        (resultChange)="updateStatusChangeResult($event)"
+      ></lrm-status-checker>
+      <button class="btn btn-primary" (click)="runAnalysis()" [disabled]="!canChangeStatus()">
+        Start the analysis
+      </button>
+    </div>
+  </div>
+</div>

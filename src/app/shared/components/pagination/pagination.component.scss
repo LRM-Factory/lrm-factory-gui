@@ -1,0 +1,15 @@
+:host {
+  .pagination-container {
+    padding: 1rem 0;
+  }
+  select {
+    height: 38px;
+    width: auto;
+  }
+  ::ng-deep {
+    .pagination .page-link,
+    select.form-select {
+      border-radius: 0;
+    }
+  }
+}

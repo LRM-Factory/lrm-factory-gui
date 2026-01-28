@@ -1,0 +1,74 @@
+<div class="container-fluid p-5">
+  <div class="p-3">
+    <h1 class="mb-3">About</h1>
+    <h2 class="mt-2">Graphic User Interface</h2>
+    <div class="px-3">
+      <div class="mb-0 row">
+        <label for="gui-version" class="col-sm-2 col-form-label">Version</label>
+        <div class="col-sm-10">
+          <input
+            type="text"
+            readonly
+            class="form-control-plaintext"
+            id="gui-version"
+            value="{{ version.version }}"
+          />
+        </div>
+      </div>
+      <div class="mb-0 row">
+        <label for="gui-identifier" class="col-sm-2 col-form-label">Revision</label>
+        <div class="col-sm-10">
+          <input
+            type="text"
+            readonly
+            class="form-control-plaintext"
+            id="gui-identifier"
+            value="{{ version.hash }}"
+          />
+        </div>
+      </div>
+    </div>
+    <h2 class="mt-2">Server</h2>
+    <div class="px-3">
+      <div class="mb-0 row">
+        <label for="server-version" class="col-sm-2 col-form-label">Version</label>
+        <div class="col-sm-10">
+          <input
+            type="text"
+            readonly
+            class="form-control-plaintext"
+            id="server-version"
+            value="{{ actuatorInfo?.build?.version }}"
+          />
+        </div>
+      </div>
+      <div class="mb-0 row">
+        <label for="server-commit-id" class="col-sm-2 col-form-label">Revision</label>
+        <div class="col-sm-10">
+          <input
+            type="text"
+            readonly
+            class="form-control-plaintext"
+            id="server-commit-id"
+            value="{{ actuatorInfo?.git?.commit?.id }}"
+          />
+        </div>
+      </div>
+    </div>
+    <!-- Health -->
+    <h2 class="mt-2">Application status</h2>
+    <div id="healthStatus" class="d-flex">
+      <div class="px-3">Status :</div>
+      @if (actuatorHealth.status === 'UP') {
+        <fa-icon [icon]="statusUp" class="text-success"></fa-icon>
+        <div class="ps-1 text-success">Up and running</div>
+      } @else if (actuatorHealth.status === 'DOWN') {
+        <fa-icon [icon]="statusDown" class="text-danger"></fa-icon>
+        <div class="ps-1 text-danger">Down</div>
+      } @else {
+        <fa-icon [icon]="statusDown" class="text-danger"></fa-icon>
+        <div class="ps-1 text-danger">Could not get status</div>
+      }
+    </div>
+  </div>
+</div>

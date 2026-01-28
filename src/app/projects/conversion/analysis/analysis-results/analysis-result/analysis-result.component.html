@@ -1,0 +1,49 @@
+<table class="table table-striped" aria-label="List of storage object">
+  <thead>
+    <tr>
+      <th scope="col">Title</th>
+      <th scope="col">Type</th>
+      <th scope="col">Name</th>
+      <th scope="col">Value</th>
+      <th scope="col">Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <ng-container
+      *ngTemplateOutlet="
+        statTemplate;
+        context: { stats: statistics?.metadataStatistics, title: 'METADATA Statistics' }
+      "
+    ></ng-container>
+    <ng-container
+      *ngTemplateOutlet="
+        statTemplate;
+        context: { stats: statistics?.patternStatistics, title: 'PATTERN Statistics' }
+      "
+    ></ng-container>
+    <ng-container
+      *ngTemplateOutlet="
+        statTemplate;
+        context: { stats: statistics?.requirementStatistics, title: 'REQUIREMENTS Statistics' }
+      "
+    ></ng-container>
+  </tbody>
+</table>
+
+<!-- Template for the table content -->
+<ng-template #statTemplate let-stats="stats" let-title="title">
+  <tr class="line-separator">
+    <td colspan="100%">{{ title }}</td>
+  </tr>
+  @for (stat of stats; track stat) {
+    <tr [ngClass]="'row-' + stat.level">
+      <td>{{ stat.title }}</td>
+      <td>{{ StatisticTypeLabels.get(stat.type) }}</td>
+      <td>{{ stat.name }}</td>
+      <td>{{ stat.value }}</td>
+      <td>{{ stat.description }}</td>
+    </tr>
+  } @empty {
+    <div class="empty-content">No results yet</div>
+  }
+</ng-template>

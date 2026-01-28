@@ -1,0 +1,45 @@
+/* You can add global styles to this file, and also import other style files */
+// 1. Include functions first (so you can manipulate colors, SVGs, calc, etc)
+@import '../node_modules/bootstrap/scss/functions';
+
+@import 'style/variables';
+
+@import '../node_modules/bootstrap/scss/bootstrap.scss';
+
+html,
+body {
+  height: 100%;
+}
+
+input.form-control,
+select.form-select,
+.btn {
+  border-radius: $form-items-border-radius;
+  &:focus {
+    box-shadow: $form-items-focus-shadow;
+  }
+}
+
+.cursor-pointer {
+  cursor: pointer;
+}
+.vertical-middle {
+  vertical-align: middle;
+}
+
+.text-overflow-ellipsis {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.empty-content {
+  text-align: center;
+  height: 5rem;
+}
+.flex-align-center {
+  display: flex;
+  align-items: center;
+}
+.warning-icon {
+  color: $color-warning-1 !important;
+}

@@ -1,0 +1,16 @@
+@import '../../style/variables';
+@import '../../style/mixins';
+
+:host {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+
+  .container-fluid {
+    overflow: auto;
+    @include lrm-table();
+  }
+  .status-step {
+    min-width: 280px;
+  }
+}

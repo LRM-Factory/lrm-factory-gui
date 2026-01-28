@@ -1,0 +1,14 @@
+@import '../../../../../style/variables';
+@import '../../../../../style/mixins';
+
+:host {
+  padding-bottom: 1rem;
+  overflow: auto;
+
+  @include lrm-table();
+
+  > h4 {
+    background-color: $border-color-info-1;
+    color: $color-secondary;
+  }
+}

@@ -1,0 +1,53 @@
+@import '../../../../../style/variables';
+@import '../../../../../style/mixins';
+
+:host {
+  .project-configuration {
+    font-size: 13px;
+  }
+
+  .file-infos {
+    font-size: 16px;
+    @include lrm-dynamic-icon();
+
+    // When no object is selected (warnings)
+    &.no-selection {
+      // Badge, selection counter
+      .badge {
+        background-color: $color-warning-1 !important;
+      }
+      .icon-container:hover:not(.no-selection) {
+        background-color: inherit;
+        cursor: not-allowed;
+        fa-icon {
+          color: $border-color-info-1;
+        }
+      }
+    }
+  }
+
+  .selection-state {
+    height: 100%;
+    margin: 0 0.5rem;
+    user-select: none;
+
+    > span {
+      margin-right: 0.5rem;
+    }
+  }
+
+  .file-actions {
+    display: flex;
+    height: 100%;
+    padding: 0 0.5rem;
+    justify-content: flex-end;
+    align-items: center;
+  }
+
+  .vertical-separator {
+    width: 2px;
+    height: 50%;
+    background-color: $border-color-info-1;
+    user-select: none;
+  }
+}

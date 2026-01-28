@@ -1,0 +1,51 @@
+@import '../../../../style/variables';
+
+:host {
+  .file-list {
+    margin-top: 20px;
+
+    .file-container {
+      padding: 0.25rem;
+      border: 1px solid $border-color-info-1;
+      border-radius: 5px;
+      margin-bottom: 0.25rem;
+      background-color: $bg-color-light-1;
+
+      div {
+        line-height: 30px;
+      }
+
+      .btn-close {
+        border: none;
+        background-color: transparent;
+        cursor: pointer;
+      }
+      .file-name {
+        overflow-wrap: break-word;
+        max-width: 90%;
+      }
+    }
+    .failed-upload {
+      background-color: $color-danger-1;
+      color: $color-secondary;
+      button.btn {
+        color: $color-secondary;
+        &:hover {
+          color: white;
+        }
+      }
+    }
+  }
+  .modal-body {
+    overflow: auto;
+    max-height: calc(100vh - 250px);
+  }
+  .failed-message {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: $color-danger-1;
+  }
+  .input-description {
+    line-height: 2rem;
+  }
+}

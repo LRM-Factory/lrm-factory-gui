@@ -1,0 +1,183 @@
+@import '../../../../style/variables';
+
+:host {
+  display: flex;
+  justify-content: center;
+  margin: 0.5rem;
+
+  .step-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .step-container {
+    display: grid;
+    justify-content: space-between;
+    padding: 1rem;
+    margin-top: 5rem;
+    width: 100%;
+
+    .step-label {
+      padding-top: 0.5rem;
+      text-align: start;
+    }
+  }
+  .step {
+    position: relative;
+    align-items: center;
+    font-size: 0.8rem;
+    text-align: center;
+
+    &:not(:first-child) {
+      /* Horizontal separators */
+      .step-line {
+        position: absolute;
+        top: 50%;
+        right: 100%;
+        height: 2px;
+        width: 100%;
+        background-color: $border-color-valid-1;
+      }
+    }
+    &.active-step,
+    &.error-step {
+      .square {
+        &::before {
+          content: '';
+          position: absolute;
+          top: -2px;
+          left: -2px;
+          bottom: -2px;
+          right: -2px;
+          border: 2px solid white;
+          border-radius: 50%;
+          z-index: 1;
+        }
+        &::after {
+          content: '';
+          position: absolute;
+          top: -3px;
+          left: -3px;
+          bottom: -3px;
+          right: -3px;
+          border: 1px solid $color-active-1;
+          border-radius: 50%;
+          box-shadow: 0 0 0 3px $border-color-active-1;
+          z-index: 1;
+        }
+      }
+      .icon-container,
+      .status-tag {
+        background-color: $color-active-1;
+        color: white;
+        box-shadow: 0 0 0 3px $border-color-active-1;
+      }
+    }
+    &.error-step {
+      .square {
+        &::after {
+          border: 1px solid $color-danger-1;
+          box-shadow: 0 0 0 3px $border-color-danger-1;
+        }
+      }
+      .icon-container,
+      .status-tag {
+        background-color: $color-danger-1;
+      }
+      .status-tag {
+        box-shadow: 0 0 0 3px $border-color-danger-1;
+      }
+    }
+    &.active-step.done-step {
+      .square {
+        &::after {
+          border: 1px solid $color-valid-1;
+          box-shadow: 0 0 0 3px $border-color-valid-1;
+        }
+      }
+      .icon-container,
+      .status-tag {
+        background-color: $color-valid-1;
+      }
+      .status-tag {
+        box-shadow: 0 0 0 3px $border-color-valid-1;
+        color: $color-active-2;
+      }
+    }
+  }
+  .step.active-step ~ div,
+  .step.error-step ~ div {
+    .icon-container {
+      background-color: $bg-color-active-4;
+      color: white;
+      box-shadow: 0 0 0 3px $border-color-info-1;
+    }
+    .step-line {
+      background-color: $border-color-info-1;
+    }
+  }
+  .icon-container {
+    background-color: $color-valid-1;
+    border-radius: 50%;
+    position: relative;
+    margin-bottom: 0.5rem;
+    font-size: 1.5rem;
+
+    box-shadow: 0 0 0 3px $border-color-valid-1;
+  }
+  .square {
+    width: 50%;
+    height: 0;
+    padding-top: 50%;
+  }
+
+  fa-icon {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    align-items: center;
+
+    color: white;
+  }
+
+  .status-tag {
+    padding: 0.5rem;
+    border-radius: 5px;
+    font-size: 1rem;
+    margin-top: 0.75rem;
+  }
+
+  /* Mini mode */
+  .mini {
+    &.step-container {
+      padding: 0;
+      margin-top: 0;
+    }
+    .icon-container {
+      font-size: 12px;
+      margin-bottom: 0;
+    }
+    .step .square::after {
+      box-shadow: 0 0 0 3px $border-color-info-1;
+    }
+    .step.active-step .square::after {
+      box-shadow: 0 0 0 2px $border-color-active-1;
+    }
+    .step.active-step.done-step .square::after {
+      box-shadow: 0 0 0 2px $border-color-valid-1;
+    }
+    .step.error-step .square::after {
+      box-shadow: 0 0 0 2px $border-color-danger-1;
+    }
+  }
+
+  @media (max-width: 920px) {
+    .status-tag {
+      font-size: 0.8rem;
+    }
+    .icon-container {
+      font-size: 0.9rem;
+    }
+  }
+}

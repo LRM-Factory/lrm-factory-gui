@@ -1,0 +1,32 @@
+<div class="d-flex justify-content-between align-items-center">
+  <h3 class="px-0 pb-0 flex-grow-1">{{ title }}</h3>
+  <div
+    class="file-infos flex-align-center flex-grow-0 h-100"
+    [ngClass]="{ 'no-selection': selectedObjects.length === 0 }"
+  >
+    <div class="selection-state flex-align-center">
+      <span>Selected:</span>
+      <span class="badge rounded-pill text-bg-info">{{ selectedObjects.length }}</span>
+    </div>
+    <div class="vertical-separator"></div>
+    <div class="file-actions">
+      <div
+        class="icon-container"
+        [ngClass]="{ 'action-active': downloadInProgress }"
+        tabindex="0"
+        (click)="emitDownloadEvent()"
+        (keyup)="onKeyUp($event)"
+      >
+        <fa-icon [icon]="downloadIcon" [title]="downloadTitle"></fa-icon>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="project-configuration">
+  <lrm-select-files-table
+    [storageObjects]="storageObjects"
+    [multiple]="multiple"
+    [selected]="selectedObjects"
+    (selectedChange)="selectedObjectsChange.emit($event)"
+  ></lrm-select-files-table>
+</div>

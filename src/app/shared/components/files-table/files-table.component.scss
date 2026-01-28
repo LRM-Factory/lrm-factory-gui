@@ -1,0 +1,9 @@
+@import '../../../../style/mixins';
+
+:host {
+  @include lrm-table();
+  .action-col {
+    width: 120px;
+  }
+  @include lrm-dynamic-icon(inherit, 0, 0.25rem);
+}

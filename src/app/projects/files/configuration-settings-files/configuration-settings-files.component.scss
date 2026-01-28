@@ -1,0 +1,22 @@
+@import '../../../../style/variables';
+
+:host {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  .actions {
+    .btn {
+      margin-left: 0.5rem;
+    }
+  }
+  .project-source {
+    padding-top: 0.25rem;
+    font-size: 13px;
+    .status-tag {
+      padding: 0.5rem;
+      border-radius: 0.25rem;
+      background-color: $tag-bg-color;
+      margin-right: 1rem;
+    }
+  }
+}

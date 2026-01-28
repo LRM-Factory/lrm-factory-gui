@@ -1,0 +1,58 @@
+<div>
+  <table class="table table-striped" aria-label="List of storage object">
+    <thead>
+      <tr>
+        <th scope="col">Filename</th>
+        <th scope="col">Size</th>
+        <th scope="col">Version</th>
+        <th scope="col" class="action-col">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let storageObject of displayedStorageObjects">
+        <td>
+          {{ storageObject.fileName }}
+        </td>
+        <td>
+          {{ humanFileSize(storageObject.size) }}
+        </td>
+        <td>
+          <span *ngIf="storageObject.versionId !== 'null'">{{ storageObject.versionId }}</span
+          ><span *ngIf="storageObject.versionId === 'null'">N/A</span>
+        </td>
+        <td class="vertical-middle action-col">
+          <div class="d-flex justify-content-center">
+            <button
+              class="border-0 icon-container"
+              tabindex="1"
+              (click)="downloadFile(storageObject)"
+              title="Download"
+            >
+              <fa-icon [icon]="faDownload"></fa-icon>
+            </button>
+            <button
+              class="border-0 icon-container"
+              tabindex="0"
+              (click)="deleteFile(storageObject)"
+              title="Delete"
+            >
+              <fa-icon [icon]="faTrash"></fa-icon>
+            </button>
+          </div>
+        </td>
+      </tr>
+      <!-- Table content if no results -->
+      <tr *ngIf="storageObjects?.length === 0" class="no-result text-center">
+        <td colspan="4">No file found</td>
+      </tr>
+    </tbody>
+  </table>
+  <!-- Pagination -->
+  <lrm-pagination
+    [totalSize]="total"
+    [(page)]="currentPage"
+    [(pageSize)]="pageSize"
+    (paginationChange)="refreshList()"
+  >
+  </lrm-pagination>
+</div>

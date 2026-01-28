@@ -1,0 +1,66 @@
+<table class="table table-striped" aria-label="List of storage object">
+  <thead>
+    <tr>
+      @if (showName()) {
+        <th scope="col" [class.hidden]="!showName()">Name</th>
+      }
+      <th scope="col">Code</th>
+      <th scope="col">Count</th>
+      <th scope="col">Examples</th>
+    </tr>
+  </thead>
+  <tbody id="lrmUnmappedVariableTable">
+    @for (stat of unmappedStatistics; track stat) {
+      <tr>
+        @if (showName()) {
+          <td>{{ getName(stat) }}</td>
+        }
+        <td>{{ stat.code }}</td>
+        <td>{{ stat.count }}</td>
+        <td>
+          <!-- Unmapped variables examples dropdown -->
+          <div
+            ngbDropdown
+            class="analysis-unmapped d-flex justify-content-center"
+            placement="auto"
+            container="body"
+          >
+            <button
+              type="button"
+              class="btn btn-outline-dark"
+              id="unmappedExamplesDropdown"
+              ngbDropdownToggle
+            >
+              <span class="d-none d-xl-inline">Show examples</span>
+            </button>
+            <div ngbDropdownMenu aria-labelledby="unmappedExamplesDropdown">
+              <div ngbDropdownItem>
+                <h5 class="mb-0">{{ getName(stat) }}</h5>
+                <table aria-label="List of unmapped variables examples">
+                  <thead>
+                    <tr>
+                      <th scope="col" class="ps-1">Identifier</th>
+                      <th scope="col" class="ps-1">Value</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    @for (example of stat.examples; track example.id) {
+                      <tr>
+                        <td class="ps-1">{{ example.id }}</td>
+                        <td class="ps-1">{{ example.value }}</td>
+                      </tr>
+                    } @empty {
+                      <div class="empty-content">No examples</div>
+                    }
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </td>
+      </tr>
+    } @empty {
+      <div class="empty-content">No results yet</div>
+    }
+  </tbody>
+</table>

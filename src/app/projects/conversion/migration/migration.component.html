@@ -1,0 +1,141 @@
+<lrm-navbar [breadcrumbLabel]="project?.name"></lrm-navbar>
+
+<div class="container p-5 d-flex flex-column">
+  <div class="row">
+    <div class="d-flex justify-content-between">
+      <h3>Migration</h3>
+      <div class="action">
+        <button
+          class="btn btn-primary"
+          (click)="downloadMigrationResults()"
+          [disabled]="isDownloadDisabled()"
+        >
+          @if (downloadInProgress) {
+            <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+          }
+          Download Migration Results
+        </button>
+      </div>
+    </div>
+  </div>
+  @if (migrationStats?.length) {
+    <div class="row overflow-y-auto">
+      <lrm-migration-report [stats]="migrationStats"></lrm-migration-report>
+    </div>
+  }
+  <div class="row mt-2">
+    <div class="mt-3 d-flex justify-content-end">
+      <lrm-status-checker
+        [requestedStatus]="requestedStatus"
+        [identifier]="project?.identifier"
+        (resultChange)="updateStatusChangeResult($event)"
+      ></lrm-status-checker>
+      <div class="d-flex mt-auto flex-shrink-0">
+        <div
+          class="btn-group me-3"
+          ngbDropdown
+          role="group"
+          aria-label="Button group with nested deduplication options"
+        >
+          <button
+            type="button"
+            class="btn btn-primary"
+            (click)="runDeduplication(EntityTypeWork)"
+            [disabled]="!canChangeStatus()"
+          >
+            Deduplicate Work
+          </button>
+          <button
+            id="deduplicateDropdown"
+            class="btn btn-primary dropdown-toggle-split"
+            ngbDropdownToggle
+            type="button"
+            [ngClass]="{ 'disabled': !canChangeStatus() }"
+          >
+            <span></span>
+          </button>
+          <div ngbDropdownMenu aria-labelledby="deduplicateDropdown">
+            @for (type of entityTypes; track type) {
+              <button
+                class="d-inline-block btn btn-primary deduplication-btn"
+                ngbDropdownItem
+                (click)="runDeduplication(type)"
+                [disabled]="!canChangeStatus()"
+              >
+                Deduplicate {{ type | titlecase }}
+              </button>
+            }
+          </div>
+        </div>
+
+        @if (syrtisImport) {
+          <div ngbDropdown class="d-inline-block mx-lg-1">
+            <button
+              type="button"
+              class="btn btn-primary"
+              id="dropdownExport"
+              ngbDropdownToggle
+              [ngClass]="{ 'disabled': !canChangeStatus() }"
+            >
+              Export
+            </button>
+            <div ngbDropdownMenu aria-labelledby="dropdownExport">
+              <button
+                class="btn btn-primary"
+                ngbDropdownItem
+                (click)="runExport()"
+                [disabled]="!canChangeStatus()"
+              >
+                Export
+              </button>
+              <button
+                class="btn btn-primary"
+                ngbDropdownItem
+                (click)="runExport(true)"
+                [disabled]="!canChangeStatus()"
+              >
+                Export and Import With Syrtis
+              </button>
+            </div>
+          </div>
+          <!-- Status checker for syrtis import -->
+          <lrm-status-checker
+            [requestedStatus]="syrtisCheckStatus"
+            [identifier]="project?.identifier"
+            (resultChange)="syrtisStatusResult = $event"
+            [hideMessage]="true"
+          ></lrm-status-checker>
+          <button
+            class="btn btn-primary"
+            (click)="runSyrtisImport()"
+            [disabled]="!syrtisStatusResult?.allowed"
+          >
+            Syrtis Import
+          </button>
+          <button
+            class="mx-lg-1 btn btn-primary"
+            (click)="runGraphDBImport()"
+            [disabled]="!canChangeStatus()"
+          >
+            GraphDB Import
+          </button>
+        } @else {
+          <button
+            class="mx-lg-1 btn btn-primary"
+            (click)="runExport()"
+            [disabled]="!canChangeStatus()"
+          >
+            Export
+          </button>
+          <button
+            class="mx-lg-1 btn btn-primary"
+            (click)="runGraphDBImport()"
+            [disabled]="!canChangeStatus()"
+          >
+            GraphDB Import
+          </button>
+        }
+      </div>
+    </div>
+  </div>
+</div>

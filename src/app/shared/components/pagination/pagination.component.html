@@ -1,0 +1,18 @@
+<div *ngIf="showPagination()" class="d-flex justify-content-between pagination-container">
+  <ngb-pagination
+    [collectionSize]="totalSize ?? 0"
+    [(page)]="page"
+    [pageSize]="pageSize"
+    (pageChange)="onPageChange($event)"
+  >
+  </ngb-pagination>
+  <!-- Change current number of items per page -->
+  <select
+    class="col-form-label"
+    name="pageSize"
+    [(ngModel)]="pageSize"
+    (ngModelChange)="onPageSizeChange($event)"
+  >
+    <option *ngFor="let option of options" [ngValue]="option">{{ option }} items per page</option>
+  </select>
+</div>

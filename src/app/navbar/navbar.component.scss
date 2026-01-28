@@ -1,0 +1,15 @@
+@import '../../style/variables';
+
+:host {
+  width: 100%;
+  .navbar {
+    padding: 0 1rem;
+  }
+  > div {
+    height: 60px;
+    border-bottom: 1px solid $border-color-1;
+    padding-left: 2rem;
+    display: flex;
+    justify-content: flex-start;
+  }
+}

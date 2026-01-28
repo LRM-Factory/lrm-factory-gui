@@ -1,0 +1,48 @@
+<lrm-navbar [breadcrumbLabel]="project.name"></lrm-navbar>
+
+<div class="container pt-5">
+  <div class="row">
+    <h3>{{ getTitle() }}</h3>
+  </div>
+  <div class="row pt-3">
+    <form (ngSubmit)="submit()" #projectForm="ngForm">
+      <div class="form-group mb-3">
+        <div class="py-3">
+          <div class="mb-3">
+            <label for="name" class="form-label">Project Name</label>
+            <input
+              id="name"
+              name="name"
+              type="text"
+              class="form-control"
+              placeholder="Your project name"
+              [(ngModel)]="project.name"
+              required
+            />
+          </div>
+          <div class="mb-3">
+            <label for="url" class="form-label">Project URL</label>
+            <input
+              id="url"
+              name="url"
+              type="url"
+              class="form-control"
+              placeholder="https://www.lrm-factory.com"
+              [(ngModel)]="project.url"
+              pattern="https?://.+"
+            />
+            <small class="form-text text-muted"
+              >Enter a valid URL (e.g., https://www.lrm-factory.com)</small
+            >
+          </div>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary" [disabled]="!projectForm.form.valid">
+        {{ isEdition ? 'Save' : 'Create' }}
+      </button>
+      <button type="button" id="cancel-btn" class="btn btn-light" (click)="returnTo()">
+        Cancel
+      </button>
+    </form>
+  </div>
+</div>

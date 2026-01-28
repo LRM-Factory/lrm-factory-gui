@@ -1,0 +1,51 @@
+@import '../../../../style/variables';
+
+:host {
+  button {
+    border: 0;
+    background-color: unset;
+    width: 100%;
+    text-align: start;
+  }
+  .toggle-icon {
+    font-size: $left-menu-item-font-size;
+    transition: transform 0.2s cubic-bezier(0.5, 0.15, 0.15, 0.15);
+    &.toggle-icon-toggled {
+      transform: rotate(90deg);
+    }
+  }
+  .menu-node-name {
+    display: inline-block;
+    cursor: pointer;
+    vertical-align: middle;
+    padding-left: 0.5rem;
+  }
+  .menu-item {
+    position: relative;
+    line-height: 32px;
+    display: flex;
+    align-items: center;
+    padding-right: 0.5rem;
+    border-bottom: 1px dotted $border-color-1;
+
+    &:hover:not(.menu-node-selected) {
+      background-color: $left-menu-item-background-on-hover;
+    }
+  }
+  .menu-node-selected {
+    text-decoration: underline;
+    color: $left-menu-item-color-selected;
+    background-color: $left-menu-item-background-selected;
+    &::after {
+      content: '';
+      display: block;
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 3px;
+      height: 100%;
+      background-color: $bg-color-active-1;
+      border-radius: 0 3px 3px 0;
+    }
+  }
+}

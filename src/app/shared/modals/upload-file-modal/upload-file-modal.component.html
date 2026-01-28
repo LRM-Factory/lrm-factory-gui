@@ -1,0 +1,110 @@
+<div class="modal-header">
+  <h4 class="modal-title">Upload Files</h4>
+  <button
+    type="button"
+    class="btn-close"
+    aria-label="Close"
+    (click)="modal.dismiss('Cross click')"
+  ></button>
+</div>
+<div class="modal-body">
+  <div class="form-group d-flex justify-content-between">
+    <div class="input-description">
+      Select files {{ selectDirectory ? 'from directory' : 'to upload' }}
+    </div>
+    <label class="btn btn-primary btn-sm" [for]="selectDirectory ? 'directory' : 'file'">
+      Choose {{ selectDirectory ? 'Directory' : 'Files' }}
+    </label>
+    @if (selectDirectory) {
+      <input
+        #fileSelector
+        [style.display]="'none'"
+        (change)="this.addFiles(fileSelector)"
+        class="form-control"
+        type="file"
+        id="directory"
+        webkitdirectory
+        directory
+        multiple
+        [disabled]="isSomeUploadInProgress()"
+      />
+    } @else {
+      <input
+        #fileSelector
+        [style.display]="'none'"
+        (change)="this.addFiles(fileSelector)"
+        class="form-control"
+        type="file"
+        id="file"
+        multiple
+        [disabled]="isSomeUploadInProgress()"
+      />
+    }
+  </div>
+  @if (hasSomeUploadFailed()) {
+    <div class="mt-4 text-center failed-message">{{ getFailedMessage() }}</div>
+  }
+  <div class="file-list">
+    <!--  Files to upload -->
+    @for (fileUpload of fileUploads; track fileUpload) {
+      <div
+        class="file-container justify-content-between"
+        [ngClass]="{
+          'failed-upload': hasUploadFailed(fileUpload),
+          'd-flex': !isUploadInProgress(fileUpload)
+        }"
+      >
+        <div class="file-name">{{ fileUpload.file.name }}</div>
+        @if (isUploadInProgress(fileUpload)) {
+          <ngb-progressbar
+            [showValue]="true"
+            type="info"
+            [value]="fileUpload.progress ?? 0"
+            [max]="100"
+            height="1.3rem"
+          />
+        } @else if (!isSomeUploadInProgress()) {
+          <div class="file-actions">
+            @if (hasUploadFailed(fileUpload)) {
+              <button
+                type="button"
+                class="btn"
+                aria-label="retry-upload"
+                (click)="retryFile(fileUpload)"
+                title="Try uploading again"
+              >
+                <fa-icon
+                  [icon]="faRotateRight"
+                  class="cursor-pointer d-flex justify-content-center"
+                ></fa-icon>
+              </button>
+            }
+            <button
+              type="button"
+              class="btn"
+              aria-label="remove-from-queue"
+              (click)="removeFile(fileUpload)"
+              title="Remove file from queue"
+            >
+              <fa-icon
+                [icon]="faTrashCan"
+                class="cursor-pointer d-flex justify-content-center"
+              ></fa-icon>
+            </button>
+          </div>
+        }
+      </div>
+    }
+  </div>
+</div>
+<div class="modal-footer">
+  <button
+    type="button"
+    class="btn btn-primary"
+    (click)="startUpload()"
+    [disabled]="!this.canUpload()"
+  >
+    Upload
+  </button>
+  <button type="button" class="btn btn-outline-dark" (click)="cancel()">Cancel</button>
+</div>

@@ -1,0 +1,70 @@
+<lrm-navbar></lrm-navbar>
+
+<div class="container-fluid p-5">
+  <form class="row">
+    <h3 class="px-0 pb-2">Projects</h3>
+    <div class="d-flex justify-content-between">
+      <div class="d-flex p-2">
+        <label for="table-complete-search" class="col-xs-3 col-sm-auto col-form-label"
+          >Search:</label
+        >
+        <div class="col-xs-3 col-sm-auto px-1">
+          <input
+            id="table-complete-search"
+            type="text"
+            class="form-control"
+            name="searchTerm"
+            [formControl]="searchCtrl"
+          />
+        </div>
+      </div>
+      <div class="py-2 px-0">
+        <a class="btn btn-primary" routerLink="/projects/new" role="button">Create</a>
+      </div>
+    </div>
+
+    <div>
+      <table class="table table-striped" aria-label="List of accessible projects">
+        <thead>
+          <tr>
+            <th scope="col" class="w-50">Name</th>
+            <th scope="col">Status</th>
+            <th scope="col">Created Date</th>
+            <th scope="col">Updated Date</th>
+            <th scope="col">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let project of filteredProjects">
+            <td class="cursor-pointer" (click)="openProject(project)">
+              <ngb-highlight [result]="project.name" [term]="searchCtrl.value"></ngb-highlight>
+            </td>
+            <td class="status-step">
+              <lrm-stepper [source]="project.identifier" [mini]="true"></lrm-stepper>
+            </td>
+            <td>{{ project.audit?.createdDate | date }}</td>
+            <td>{{ project.audit?.lastModifiedDate | date }}</td>
+            <td (click)="showConfirmDeleteModal(project)" class="vertical-middle">
+              <fa-icon
+                [icon]="faTrash"
+                class="cursor-pointer d-flex justify-content-center"
+              ></fa-icon>
+            </td>
+          </tr>
+          <!-- Table content if no results -->
+          <tr *ngIf="!filteredProjects?.length" class="no-result text-center">
+            <td colspan="4">No projects found</td>
+          </tr>
+        </tbody>
+      </table>
+      <!-- Pagination -->
+      <lrm-pagination
+        [totalSize]="total"
+        [(page)]="currentPage"
+        [(pageSize)]="pageSize"
+        (paginationChange)="refreshList()"
+      >
+      </lrm-pagination>
+    </div>
+  </form>
+</div>

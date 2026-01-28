@@ -1,0 +1,87 @@
+@import './variables';
+
+@mixin lrm-table {
+  table {
+    border: 1px solid black;
+    margin-bottom: 0;
+    td {
+      vertical-align: middle;
+    }
+
+    thead th {
+      background: $table-header-bg;
+    }
+
+    tr:not(.no-result):hover td {
+      background: $table-hover-bg;
+    }
+
+    th,
+    td {
+      &:not(last-child) {
+        border-right: 1px solid black;
+      }
+    }
+
+    // Error lines
+    tbody tr.row-error {
+      td {
+        background-color: $color-danger-2;
+        color: $border-color-1;
+      }
+      &:hover {
+        td {
+          background: $color-danger-hover-1;
+        }
+      }
+    }
+  }
+
+  .col-check {
+    width: 50px;
+  }
+
+  .col-content-center {
+    width: 100%;
+    vertical-align: middle;
+  }
+  td.table-empty {
+    text-align: center;
+    height: 5rem;
+  }
+}
+
+@mixin lrm-dynamic-icon($font-size: 20px, $grow: 1, $padding: 0.5rem) {
+  .icon-container {
+    display: flex;
+    flex-direction: column;
+    flex-grow: $grow;
+    justify-content: center;
+    align-items: center;
+    height: 70%;
+    padding: $padding;
+    font-size: $font-size;
+    color: $color-active-2;
+    border-radius: 0.25rem;
+    cursor: pointer;
+    background-color: $bg-color-light-2;
+
+    &:hover {
+      background-color: $color-active-hover-1;
+    }
+    &.action-active {
+      cursor: not-allowed;
+      fa-icon {
+        @keyframes colors {
+          from {
+            color: $color-valid-1;
+          }
+          to {
+            color: $border-color-valid-1;
+          }
+        }
+        animation: colors 1s infinite;
+      }
+    }
+  }
+}

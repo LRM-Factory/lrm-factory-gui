@@ -1,0 +1,19 @@
+@if (analysisNotStarted()) {
+  <div class="analysis-empty">
+    <span class="pt-5 pb-3">No analysis was started yet</span>
+  </div>
+} @else if (analysisInProgress()) {
+  <div class="analysis-empty">
+    <span class="pt-5 pb-3">Analysis is in progress</span>
+    <div class="spinner-border" role="status"></div>
+  </div>
+} @else {
+  <lrm-analysis-result [statistics]="statistics"></lrm-analysis-result>
+}
+<lrm-status-checker
+  [refreshInterval]="STATUS_CHECKER_TIMER"
+  [hideMessage]="true"
+  [requestedStatus]="requestedStatus"
+  [identifier]="project?.identifier"
+  (resultChange)="updateStatusChangeResult($event)"
+></lrm-status-checker>

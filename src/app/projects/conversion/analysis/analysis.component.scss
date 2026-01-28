@@ -1,0 +1,38 @@
+@import '../../../../style/variables';
+
+:host {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  .container {
+    max-height: calc(100% - 60px);
+    .analysis-results {
+      overflow-y: auto;
+    }
+  }
+  .actions {
+    .btn {
+      margin-left: 0.5rem;
+    }
+  }
+  .toggle-table {
+    &:hover .nav-link {
+      background-color: $color-active-hover-1;
+      border-radius: 0.25rem;
+      text-decoration: underline;
+    }
+    fa-icon {
+      color: $color-active-2;
+      font-size: 18px;
+    }
+  }
+
+  .nav-link {
+    background-color: $bg-color-light-3;
+    &.active {
+      background-color: $bg-color-active-6;
+      border: $border-color-info-1 1px solid !important;
+      border-bottom: unset !important;
+    }
+  }
+}

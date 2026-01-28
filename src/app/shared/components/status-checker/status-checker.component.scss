@@ -1,0 +1,9 @@
+@import '../../../../style/variables';
+:host {
+  .checker-container {
+    line-height: 38px;
+    padding: 0 1rem;
+    color: $color-danger-1;
+    font-weight: 500;
+  }
+}

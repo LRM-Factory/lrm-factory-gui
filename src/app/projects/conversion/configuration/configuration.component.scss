@@ -1,0 +1,14 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  overflow: auto;
+  .actions {
+    .btn {
+      margin-left: 0.5rem;
+    }
+  }
+  lrm-configuration-files {
+    padding: 1rem 0;
+  }
+}

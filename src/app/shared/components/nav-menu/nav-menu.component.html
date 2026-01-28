@@ -1,0 +1,42 @@
+<ng-template #nodeTemplate let-nodes="nodes" let-tree="tree" let-paddingLeft="paddingLeft">
+  <ng-container *ngFor="let node of nodes; index as i">
+    <div class="menu-node" [ngClass]="{ 'menu-node-tree': tree }">
+      <div
+        [class]="'menu-item ' + (node.customClass ? node.customClass : '')"
+        [ngClass]="{ 'menu-node-selected': isSelected(node) }"
+        [style]="{ 'padding-left': paddingLeft + 'px' }"
+      >
+        <button class="menu-node-name" (click)="selectNode(node)">
+          {{ node.label }}
+        </button>
+        <div
+          class="toggle-icon"
+          *ngIf="node.children?.length > 0 && node !== items[0]"
+          [ngClass]="{ 'toggle-icon-toggled': isToggled(node) }"
+        >
+          <fa-icon
+            [icon]="faChevron"
+            class="cursor-pointer d-flex justify-content-center"
+          ></fa-icon>
+        </div>
+      </div>
+      <ng-container *ngIf="isToggled(node) || !tree">
+        <ng-template
+          [ngTemplateOutlet]="nodeTemplate"
+          [ngTemplateOutletContext]="{
+            nodes: node.children,
+            tree: true,
+            paddingLeft: paddingLeft + 10
+          }"
+        >
+        </ng-template>
+      </ng-container>
+    </div>
+  </ng-container>
+</ng-template>
+
+<ng-template
+  [ngTemplateOutlet]="nodeTemplate"
+  [ngTemplateOutletContext]="{ nodes: items, tree: false, paddingLeft: 0 }"
+>
+</ng-template>

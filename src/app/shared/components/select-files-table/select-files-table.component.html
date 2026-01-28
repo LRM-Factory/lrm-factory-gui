@@ -1,0 +1,60 @@
+<div>
+  <table class="table table-striped" aria-label="List of storage object" [formGroup]="storageForm">
+    <thead>
+      <tr>
+        <th scope="col" class="col-check">
+          <input
+            *ngIf="multiple"
+            class="col-content-center"
+            type="checkbox"
+            [checked]="areAllChecked()"
+            (change)="checkAll($event)"
+          />
+        </th>
+        <th scope="col">Filename</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let storageObjectCtrl of storageObjectsArray.controls; let i = index">
+        <td
+          *ngIf="storageObjectCtrl?.get('visible')?.value && multiple"
+          formArrayName="storageObjects"
+        >
+          <div [formGroupName]="i">
+            <input
+              class="col-content-center"
+              [checked]="storageObjectCtrl.value.checked"
+              type="checkbox"
+              [formControlName]="'checked'"
+            />
+          </div>
+        </td>
+        <td *ngIf="!multiple && !!storageForm.get(name)">
+          <input
+            class="col-content-center"
+            type="radio"
+            [formControlName]="name"
+            [name]="name"
+            [value]="storageObjectCtrl.value.objectName"
+          />
+        </td>
+        <td *ngIf="storageObjectCtrl?.get('visible')?.value">
+          {{ storageObjectCtrl.value.fileName }}
+        </td>
+      </tr>
+      <!-- Table content if no results -->
+      <tr *ngIf="storageObjects?.length === 0" class="no-result text-center">
+        <td colspan="2">No file found</td>
+      </tr>
+    </tbody>
+  </table>
+  <!-- Pagination -->
+  <lrm-pagination
+    [totalSize]="total"
+    [(page)]="currentPage"
+    [(pageSize)]="pageSize"
+    (paginationChange)="refreshList()"
+    [disabled]="!multiple"
+  >
+  </lrm-pagination>
+</div>

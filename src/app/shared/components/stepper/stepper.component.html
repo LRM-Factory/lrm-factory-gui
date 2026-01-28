@@ -1,0 +1,26 @@
+<div
+  class="step-container"
+  [style.grid-template-columns]="'repeat(' + steps.length + ', 1fr)'"
+  [ngClass]="{ 'mini': mini }"
+>
+  @for (step of steps; track step.name; let idx = $index) {
+    <div
+      class="step"
+      [ngClass]="{
+        'active-step': isActive(step),
+        'done-step': isDone(step),
+        'error-step': isError(step)
+      }"
+    >
+      <div class="step-content" [title]="step.label">
+        <div class="icon-container square">
+          <fa-icon [icon]="step.icon" class="d-flex justify-content-center"></fa-icon>
+          <span class="step-line"></span>
+        </div>
+        @if (!mini) {
+          <div class="status-tag">{{ step.label }}</div>
+        }
+      </div>
+    </div>
+  }
+</div>

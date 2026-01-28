@@ -1,0 +1,30 @@
+<lrm-navbar [breadcrumbLabel]="project?.name"></lrm-navbar>
+<div class="container p-5">
+  <div class="row">
+    <div class="d-flex justify-content-between">
+      <h3 class="px-0 pb-2">{{ title }}</h3>
+      <div class="actions">
+        <div ngbDropdown class="d-inline-block">
+          <button
+            type="button"
+            class="btn btn-sm btn-primary"
+            id="fileUploadDropDown"
+            ngbDropdownToggle
+          >
+            <fa-icon [icon]="faCloudArrowUp" class="cursor-pointer mx-1"></fa-icon>Upload
+          </button>
+          <div ngbDropdownMenu aria-labelledby="fileUploadDropDown">
+            <button ngbDropdownItem (click)="selectFileToUpload()">Upload Files</button>
+            <button ngbDropdownItem (click)="selectFileToUpload(true)">Upload Directory</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="project-source">
+    <lrm-files-table
+      [storageObjects]="storageObjects"
+      (fileAction)="performAction($event)"
+    ></lrm-files-table>
+  </div>
+</div>
